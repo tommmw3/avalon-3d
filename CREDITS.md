@@ -1,4 +1,12 @@
-# Third-party models (Sketchfab, CC Attribution 4.0)
+# Credits and licences
+
+**Code** (everything under `core/`, `core.tests/`, `core.demo/` and the C# scripts in `unity/AvalonUnity/Assets`) is released under the [MIT License](LICENSE).
+
+**Assets** (3D models, fonts, sounds) are **not** covered by the MIT License. Each one keeps its own licence, listed below. All of them allow redistribution: CC0, CC BY 3.0/4.0, SIL OFL 1.1 and BSD-3. If you reuse a CC BY asset, keep its credit line.
+
+Original work made for this project (MIT, same as the code): the painted role cards, board, box and token art (generated locally and laid out by `work/cardart`), card backs, casino chips, printed table felts, the chess clock and the table rail.
+
+## Third-party models (Sketchfab, CC Attribution 4.0)
 
 | Use | Model | Author | Link |
 |---|---|---|---|
@@ -45,3 +53,24 @@ Chairs: Poly Haven dining_chair_02 (CC0).
 - Printed table felts (Hold'em, blackjack, hearts), chip faces and dealer button — drawn for this game (work/felt/felt.py, chips.py)
 - Digital chess clock — modelled in code for this game, live 7-segment screens
 - Padded table rail and wooden racetrack (card games) — modelled in code for this game
+
+## Room and street
+- "CCity Building Set 1" by Neberkenezer, Sketchfab, CC BY 4.0 (the street seen from the window, `Resources/Room/ccity.glb`)
+- "Modern Dining Room" by dylanheyes, Sketchfab, CC BY 4.0 (`Resources/Room/dining_room.glb`)
+
+## Harbor Isle board models (Sketchfab, CC BY 4.0, `Resources/Isle`)
+- "Handpainted Pine Tree" by zal3wa, "animated low poly sheep game ready model" by creosine, "Wheat field low poly" by mitia, "Low Poly Mountain Free" by Poly Craftsman, "Red Brick Pile Rubble Debris" by 3DWALKABOUT, "Low Poly Rocks" by Michael Hooper, "[FREE] Lowpoly Volcanic Rocks" by SimplePolygon, "Cottage" by kaya1, "Low Poly Church" by Yanez Designs, "Cloaked Figure" by MysteryPancake, "Dice" by dez_z, "Low-Poly Sailboat" by Kenepin, "Simple Wooden Pier or Dock" by Jungle Jim, "Low-poly Lighthouse" by Murriarty. Full links: `unity/AvalonUnity/Assets/Avalon/ThirdPartyNotices.txt`.
+
+## Table props (Sketchfab, CC BY 4.0, `Resources/Clash`)
+- "Dual Wooded card holder" by B._.render, "Crispy Potato Chips Bowl for Snack Cravings" by Iffah Kashif, "Cola Glass" by LordDiego, "Cup and plate" by dendromery, "Stationery: pencil, pen and eraser (lowpoly)" by Mikhail Antonov, "Libreta / notebook" by GRSM. Full links: `ThirdPartyNotices.txt`.
+
+## Hands
+- Arm and hand mesh: MakeHuman / MPFB base human, CC0. Fox hands come from the DefectiveFox model above.
+- Glove mesh and finger poses: Valve SteamVR Unity plugin, BSD-3-Clause (`ThirdParty/SteamVRHand/LICENSE_Valve_BSD3.txt`).
+- Hand sway after marcospgp/hand-sway (The Unlicense).
+
+## More fonts (Google Fonts, SIL Open Font License 1.1)
+- EB Garamond, David Libre (Hebrew), Nanum Myeongjo (Korean), Shippori Mincho (Japanese), ZCOOL XiaoWei (Chinese).
+
+## Bot voice lines
+- `Resources/Voice/*.wav` were spoken by the Windows built-in text-to-speech voices (SAPI) from lines written for this game.

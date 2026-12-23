@@ -496,7 +496,7 @@ namespace Avalon.Game
         void IsleButtons(IsleTable it, Isle g, int me, bool mine, bool over) {
             bool roll = !over && mine && g.Wait == IsleWait.Roll, main = !over && mine && g.Wait == IsleWait.Main;
             bool knight = CanPlay(it, g, Dev.Knight);
-            bool anyCard = main && new[] { Dev.Knight, Dev.Roads, Dev.Plenty, Dev.Monopoly }.Any(d => CanPlay(it, g, d));
+            bool anyCard = main && new[] { Dev.Knight, Dev.Roads, Dev.Plenty, Dev.Market }.Any(d => CanPlay(it, g, d));
             bool buy = main && g.CanAfford(me, 3) && g.DevDeck.Count > 0;
             string key = $"{roll}{main}{knight}{anyCard}{buy}{_iMode}";
             if (key == _iBtnKey) return;
@@ -578,7 +578,7 @@ namespace Avalon.Game
                 Button(br, "Close", () => { _iMode = ""; _iNote = ""; }, 160, false, 58);
                 if (_iNote != "") Label(col, _iNote, 20, IGold, TextAnchor.MiddleCenter, 26);
             } else if (mode == "play") {
-                var playable = new[] { Dev.Knight, Dev.Roads, Dev.Plenty, Dev.Monopoly }.Where(d => CanPlay(it, g, d)).ToList();
+                var playable = new[] { Dev.Knight, Dev.Roads, Dev.Plenty, Dev.Market }.Where(d => CanPlay(it, g, d)).ToList();
                 rt.sizeDelta = new Vector2(760, 150 + 76 * Mathf.Max(1, playable.Count));
                 Label(col, "Play a card", 34, IGold, TextAnchor.MiddleCenter, 46);
                 foreach (var d in playable) {
@@ -586,22 +586,22 @@ namespace Avalon.Game
                     var b = Button(col, $"{IsleTable.DevName[(int)d]}: {IsleTable.DevText[(int)d]}", () => {
                         if (dd == Dev.Knight) { it.HKnight(); _iMode = ""; }
                         else if (dd == Dev.Roads) { it.HRoads(); _iMode = ""; }
-                        else { _iMode = dd == Dev.Plenty ? "plenty" : "monopoly"; _iPick = -1; }
+                        else { _iMode = dd == Dev.Plenty ? "plenty" : "market"; _iPick = -1; }
                     }, 700, false, 64);
                     b.GetComponentInChildren<Text>().fontSize = 22;
                 }
                 Button(col, "Close", () => _iMode = "", 200, false, 52);
-            } else if (mode == "plenty" || mode == "monopoly") {
+            } else if (mode == "plenty" || mode == "market") {
                 rt.sizeDelta = new Vector2(760, 280);
                 Label(col, mode == "plenty" ? (_iPick < 0 ? "Good harvest: pick the first resource" : "Now pick the second") : "Market day: which resource?", 30, IGold, TextAnchor.MiddleCenter, 50);
                 var row = Row(col, 10, 90);
                 for (int r = 0; r < 5; r++) {
                     int rr = r;
                     ResButton(row, r, IsleTable.ResName[r], () => {
-                        if (_iMode == "monopoly") { it.HMonopoly((Res)rr); _iMode = ""; }
+                        if (_iMode == "market") { it.HMarket((Res)rr); _iMode = ""; }
                         else if (_iPick < 0) _iPick = rr;
                         else { it.HPlenty((Res)_iPick, (Res)rr); _iMode = ""; _iPick = -1; }
-                    }, mode == "monopoly" || g.Bank[r] > (_iPick == r ? 1 : 0), _iPick == r, 132, 84);
+                    }, mode == "market" || g.Bank[r] > (_iPick == r ? 1 : 0), _iPick == r, 132, 84);
                 }
                 Button(col, "Cancel", () => { _iMode = ""; _iPick = -1; }, 200, false, 50);
             }

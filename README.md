@@ -9,10 +9,12 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%2064--bit-0078D6?logo=windows&logoColor=white)
 ![Tests](https://img.shields.io/badge/core%20tests-39%20passing-2ea44f)
 ![Languages](https://img.shields.io/badge/UI-21%20languages-orange)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 
 ![Avalon table](docs/screenshots/avalon_table.jpg)
 
-[Download](#-quick-start-play-it) · [Games](#-games) · [Build from source](#-build-from-source) · [Online play](#-online-play) · [Project layout](#-project-layout) · [Credits](CREDITS.md)
+[Download](#-quick-start-play-it) · [Games](#-games) · [Build from source](#-build-from-source) · [Online play](#-online-play) · [Project layout](#-project-layout) · [Contributing](CONTRIBUTING.md) · [License](#-license)
 
 </div>
 
@@ -168,3 +170,11 @@ Game ids for `-mini`: `landlords`, `racehome`, `checkers`, `dominoes`, `chess`, 
 All models, textures, fonts and sounds come from free, licensed sources (CC0, CC BY, SIL OFL), including Poly Haven, Quaternius, Kenney, Sketchfab artists and Wikimedia Commons. The full list, with authors and links, is in [CREDITS.md](CREDITS.md).
 
 This is a fan-made, non-commercial project and is not affiliated with any board game publisher.
+
+## 🤝 Contributing
+
+Contributions are welcome: translations, smarter bots, new table games, bug fixes. Read [CONTRIBUTING.md](CONTRIBUTING.md), then pick an issue labelled [good first issue](https://github.com/tommmw3/avalon-3d/labels/good%20first%20issue).
+
+## 📄 License
+
+The code is released under the [MIT License](LICENSE). Third-party assets (models, fonts, sounds) keep their own licences (CC0, CC BY, SIL OFL, BSD-3), listed in [CREDITS.md](CREDITS.md).

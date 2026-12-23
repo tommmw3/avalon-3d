@@ -10,7 +10,7 @@ namespace Avalon.Core
     // cards, trade with the bank/harbors, the robber on a 7, longest road / largest army, first to 10 points.
     public enum Res { Wood, Brick, Wool, Grain, Ore }
     public enum Terrain { Forest, Hills, Pasture, Fields, Mountains, Desert }   // Forest->Wood, Hills->Brick, Pasture->Wool, Fields->Grain, Mountains->Ore
-    public enum Dev { Knight, Point, Roads, Plenty, Monopoly }
+    public enum Dev { Knight, Point, Roads, Plenty, Market }
     public enum IsleWait { SetupSettlement, SetupRoad, Roll, Discard, MoveRobber, Steal, Main, FreeRoads, Over }
 
     public enum IsleEvKind
@@ -23,7 +23,7 @@ namespace Avalon.Core
         Steal,        // Seat stole card R from Other
         Discard,      // Seat discarded Cards on a 7
         BuyDev,       // Seat bought dev card A (=(int)Dev, private to the buyer: show others a face-down card)
-        PlayDev,      // Seat played dev card A (=(int)Dev). Monopoly: R taken, B = how many. Plenty: Cards taken. Knight: B = knights now
+        PlayDev,      // Seat played dev card A (=(int)Dev). Market: R taken, B = how many. Plenty: Cards taken. Knight: B = knights now
         BankTrade,    // Seat gave A cards of R to the bank/harbor for one card of B (=(int)Res)
         Trade,        // Seat traded with Other: Cards[r] = cards moved Seat -> Other (negative = Other -> Seat)
         LongestRoad,  // Seat now holds longest road (-1 = nobody), Other = previous holder, A = length
@@ -238,7 +238,7 @@ namespace Avalon.Core
             Robber = Array.IndexOf(Tiles, Terrain.Desert);
 
             void AddDev(Dev d, int n) { for (int i = 0; i < n; i++) DevDeck.Add(d); }
-            AddDev(Dev.Knight, 14); AddDev(Dev.Point, 5); AddDev(Dev.Roads, 2); AddDev(Dev.Plenty, 2); AddDev(Dev.Monopoly, 2);
+            AddDev(Dev.Knight, 14); AddDev(Dev.Point, 5); AddDev(Dev.Roads, 2); AddDev(Dev.Plenty, 2); AddDev(Dev.Market, 2);
             Shuffle(DevDeck);
             Current = 0;
         }
@@ -617,14 +617,14 @@ namespace Avalon.Core
             return true;
         }
 
-        public bool PlayMonopoly(int p, Res r)
+        public bool PlayMarket(int p, Res r)
         {
-            if (!CanPlayDev(p, Dev.Monopoly)) return false;
-            UseDev(p, Dev.Monopoly);
+            if (!CanPlayDev(p, Dev.Market)) return false;
+            UseDev(p, Dev.Market);
             int n = 0;
             for (int o = 0; o < N; o++) if (o != p) { n += Hands[o][(int)r]; Hands[o][(int)r] = 0; }
             Hands[p][(int)r] += n;
-            Ev(IsleEvKind.PlayDev, p, a: (int)Dev.Monopoly, b: n, r: r, text: $"{Who(p)} took every {r.ToString().ToLowerInvariant()} ({n})");
+            Ev(IsleEvKind.PlayDev, p, a: (int)Dev.Market, b: n, r: r, text: $"{Who(p)} took every {r.ToString().ToLowerInvariant()} ({n})");
             return true;
         }
 
@@ -729,7 +729,7 @@ namespace Avalon.Core
 
     public static class IsleBot
     {
-        public enum Act { Setup, SetupRoad, Roll, Discard, Robber, Steal, Build, BuyDev, Knight, Roads, Plenty, Monopoly, Bank, EndTurn }
+        public enum Act { Setup, SetupRoad, Roll, Discard, Robber, Steal, Build, BuyDev, Knight, Roads, Plenty, Market, Bank, EndTurn }
         public struct Move { public Act A; public int Index, Kind, Target; public Res R1, R2; public int[] Cards; }
 
         const int ActionCap = 30;
@@ -777,7 +777,7 @@ namespace Avalon.Core
             Act.Knight => g.PlayKnight(seat),
             Act.Roads => g.PlayRoads(seat),
             Act.Plenty => g.PlayPlenty(seat, m.R1, m.R2),
-            Act.Monopoly => g.PlayMonopoly(seat, m.R1),
+            Act.Market => g.PlayMarket(seat, m.R1),
             Act.Bank => g.BankTrade(seat, m.R1, m.R2),
             Act.EndTurn => g.EndTurn(seat),
             _ => false
@@ -821,13 +821,13 @@ namespace Avalon.Core
                 int roadSpot = BestRoad(g, seat, out double roadScore);
                 if (g.Devs[seat].Contains(Dev.Roads) && spots.Count == 0 && roadSpot >= 0 && roadScore > 0
                     && g.SettlementCount(seat) < Isle.MaxSettlements) return new Move { A = Act.Roads };
-                if (g.Devs[seat].Contains(Dev.Monopoly)) {
+                if (g.Devs[seat].Contains(Dev.Market)) {
                     int bestR = 0, bestN = -1;
                     for (int r = 0; r < 5; r++) {
                         int n = 0; for (int o = 0; o < g.N; o++) if (o != seat) n += g.Hands[o][r];
                         if (n > bestN) { bestN = n; bestR = r; }
                     }
-                    if (bestN >= 3) return new Move { A = Act.Monopoly, R1 = (Res)bestR };
+                    if (bestN >= 3) return new Move { A = Act.Market, R1 = (Res)bestR };
                 }
                 if (g.Devs[seat].Contains(Dev.Plenty)) {
                     int t = Target(g, seat);

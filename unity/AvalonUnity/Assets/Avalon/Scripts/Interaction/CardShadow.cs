@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Avalon.Game
 {
-    /// Soft contact shadow under a card or token, the way product shots of cards (UNO on Sketchfab) ground them:
+    /// Soft contact shadow under a card or token, the way card product shots ground them:
     /// a blurred rounded-rect blob on whatever is below, tight and dark when the card rests, wider and fainter as it lifts.
     /// Built-in RP has no ambient occlusion, so without this a card on the felt looks pasted on.
     public class CardShadow : MonoBehaviour

@@ -320,7 +320,7 @@ namespace Avalon.Editor
                 Avalon.Core.IsleBot.Act.Knight => it.HKnight(),
                 Avalon.Core.IsleBot.Act.Roads => it.HRoads(),
                 Avalon.Core.IsleBot.Act.Plenty => it.HPlenty(m.R1, m.R2),
-                Avalon.Core.IsleBot.Act.Monopoly => it.HMonopoly(m.R1),
+                Avalon.Core.IsleBot.Act.Market => it.HMarket(m.R1),
                 Avalon.Core.IsleBot.Act.Bank => it.HBank(m.R1, m.R2),
                 _ => ui.Press("End turn"),
             };

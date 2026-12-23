@@ -1210,7 +1210,7 @@ namespace Avalon.Game
                     case IsleEvKind.PlayDev: {
                         DevShowT = Time.time; DevShowKind = e.A; DevShowSeat = s; DevShowBuy = false;
                         string n = DevName[e.A];
-                        if (e.A == (int)Dev.Monopoly) Say($"{Who(s)} played {n}: took {e.B} {ResName[(int)e.R]}");
+                        if (e.A == (int)Dev.Market) Say($"{Who(s)} played {n}: took {e.B} {ResName[(int)e.R]}");
                         else if (e.A == (int)Dev.Plenty) Say($"{Who(s)} played {n}: took {Cards(e.Cards)}");
                         else Say($"{Who(s)} played {n}");
                         Shout(s, n + "!"); break; }
@@ -1291,7 +1291,7 @@ namespace Avalon.Game
         public bool HKnight() => MyTurn && (G.Wait == IsleWait.Main || G.Wait == IsleWait.Roll) && G.PlayKnight(Me);
         public bool HRoads() => MyTurn && G.Wait == IsleWait.Main && G.PlayRoads(Me);
         public bool HPlenty(Res a, Res b) => MyTurn && G.Wait == IsleWait.Main && G.PlayPlenty(Me, a, b);
-        public bool HMonopoly(Res r) => MyTurn && G.Wait == IsleWait.Main && G.PlayMonopoly(Me, r);
+        public bool HMarket(Res r) => MyTurn && G.Wait == IsleWait.Main && G.PlayMarket(Me, r);
         /// offer one card for one card to each other player in turn; true if someone took it
         public int HOffer(Res give, Res get)
         {

@@ -6,9 +6,8 @@ namespace Avalon.Game {
     /// The room around the box table, and the view out of its window.
     /// Models (CC Attribution, via Sketchfab):
     ///   "Modern Dining Room" by dylanheyes  — sketchfab.com/3d-models/modern-dining-room-df3f3c9f6233447eb8b7ee129f3bace5
-    ///   "city at night low poly skyscrapers" by dasy444 (Sketchfab Standard licence)
-    ///                                       — sketchfab.com/3d-models/city-at-night-low-poly-skyscrapers-dc1294de66194054961c16aa74fda2cb
-    /// Textures were shrunk to 1024 to fit this PC's memory; the city's sky dome was made emissive and double-sided.
+    ///   "CCity Building Set 1" by Neberkenezer (the street outside the window, Resources/Room/ccity.glb)
+    /// Textures were shrunk to 1024 to fit this PC's memory.
     /// The game sits on the room's own dining table (its top is 2.6 x 1.5 m, the size of the old slab);
     /// the room's white backdrop plane is dropped and the outdoor scene stands beyond the window,
     /// which faces the player (+z). The sun shines in through that window.
