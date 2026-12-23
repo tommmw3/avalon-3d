@@ -1,0 +1,14 @@
+name: Idea or improvement
+description: A new table game, a smarter bot, a translation, a quality-of-life change
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: The idea, description: "What should change, and why it would make game night better." }
+    validations: { required: true }
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I would like to work on this myself

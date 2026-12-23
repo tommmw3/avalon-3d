@@ -1,0 +1,15 @@
+name: Bug report
+description: Something in the game does not work
+labels: [bug]
+body:
+  - type: input
+    id: game
+    attributes: { label: Which game or menu, placeholder: "e.g. Hearts, main menu, online room" }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: What happened, description: "Steps to reproduce, what you expected, what you saw. A screenshot helps." }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version, placeholder: "release v1.0, or a commit hash" }

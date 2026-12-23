@@ -7,6 +7,8 @@
 !/LICENSE
 !/CONTRIBUTING.md
 !/docs/
+!/.github/
+!/CODE_OF_CONDUCT.md
 !/core/
 !/core.tests/
 !/core.demo/
