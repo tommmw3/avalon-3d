@@ -1,0 +1,22 @@
+﻿propose_0|I'll take a team I trust.
+propose_1|Let's go with this team.
+propose_2|I'm putting myself on this one.
+approve_0|I approve.
+approve_1|Looks good to me.
+approve_2|Fine, let's go.
+reject_0|No, I don't trust that team.
+reject_1|Reject. Something's off.
+reject_2|Not with that seat on it.
+fail_0|Someone failed it. Who was it?
+fail_1|A fail card! There's a spy on that team.
+success_0|Clean mission. Nice.
+success_1|That team is looking good.
+chat_0|Who do you think Merlin is?
+chat_1|I'm good, I promise.
+chat_2|You've been very quiet.
+chat_3|Watch the votes, they tell you everything.
+chat_4|I have a bad feeling about this.
+chat_5|Let's think before we vote.
+assassin_0|Time to find Merlin.
+good_0|Good wins!
+evil_0|Evil wins this time.

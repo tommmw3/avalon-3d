@@ -1,0 +1,15 @@
+* text=auto
+*.cs text diff=csharp
+*.unity text merge=unityyamlmerge eol=lf
+*.prefab text merge=unityyamlmerge eol=lf
+*.meta text eol=lf
+*.png binary
+*.jpg binary
+*.glb binary
+*.wav binary
+*.ogg binary
+*.ttf binary
+*.otf binary
+*.exr binary
+*.hdr binary
+*.fbx binary

@@ -1,0 +1,28 @@
+# Whitelist: only the game source, the rules core and the docs go to GitHub
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/CREDITS.md
+!/LICENSE
+!/docs/
+!/core/
+!/core.tests/
+!/core.demo/
+!/unity/
+/unity/*
+!/unity/AvalonUnity/
+/unity/AvalonUnity/*
+!/unity/AvalonUnity/Assets/
+!/unity/AvalonUnity/Packages/
+!/unity/AvalonUnity/ProjectSettings/
+
+bin/
+obj/
+/unity/AvalonUnity/Assets/Avalon/Scripts/build/
+/unity/AvalonUnity/Assets/Avalon/Scripts/build.meta
+*.csproj.user
+.vs/
+# Art-shot models with no recorded licence: kept local only
+/unity/AvalonUnity/Assets/Avalon/ArtOnly/
+/unity/AvalonUnity/Assets/Avalon/ArtOnly.meta

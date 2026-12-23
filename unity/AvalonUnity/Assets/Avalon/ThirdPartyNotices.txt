@@ -1,0 +1,64 @@
+Third-party pieces used by the first-person hands
+
+- Finger poses (Scripts/Interaction/HandPoses.cs): measured from Valve's SteamVR Unity plugin poses, https://github.com/ValveSoftware/steamvr_unity_plugin
+    Copyright (c) Valve Corporation
+    All rights reserved.
+    
+    Redistribution and use in source and binary forms, with or without modification,
+    are permitted provided that the following conditions are met
+    
+    1. Redistributions of source code must retain the above copyright notice, this
+    list of conditions and the following disclaimer.
+    
+    2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation andor
+    other materials provided with the distribution.
+    
+    3. Neither the name of the copyright holder nor the names of its contributors
+    may be used to endorse or promote products derived from this software without
+    specific prior written permission.
+    
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS AS IS AND
+    ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+    WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+    DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+    ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+    (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+    LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+    ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+    (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+    SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+- Hand sway (FirstPersonHands.Sway): after marcospgp/hand-sway, https://github.com/marcospgp/hand-sway (The Unlicense, public domain).
+- Arm and hand mesh: MakeHuman / MPFB base human (CC0).
+
+HandPosing by MephestoKhaan (MIT) - https://gh.hhj520.top/MephestoKhaan/HandPosing
+  Method only (no code copied): the grip is authored once on the hand and stored as the object's offset in the
+  hand frame; the hand is placed so the held card lands where it should, and the card follows the fingertips.
+
+HandPosing by MephestoKhaan (MIT) - https://gh.hhj520.top/MephestoKhaan/HandPosing
+  Method only (no code copied): the grip is authored once on the hand and stored as the object's offset in the
+  hand frame; the hand is placed so the held card lands where it should, and the card follows the fingertips.
+
+Table props (Sketchfab, CC BY 4.0, Resources/Clash):
+  "Dual Wooded card holder" by B._.render, CC Attribution, https://sketchfab.com/3d-models/e136a44526444a99a062ab87d641b4eb
+  "Crispy Potato Chips Bowl for Snack Cravings" by Iffah Kashif, CC Attribution, https://sketchfab.com/3d-models/bcee0f5cef0a42a98553a852da4a1dc9
+  "Cola Glass" by LordDiego, CC Attribution, https://sketchfab.com/3d-models/36a874c792ca401e851faab0fe747bfa
+  "Cup and plate" by dendromery, CC Attribution, https://sketchfab.com/3d-models/d9a67048ec164c569fb274bae2a6cda0
+  "Stationery: pencil, pen and eraser (lowpoly)" by Mikhail Antonov, CC Attribution, https://sketchfab.com/3d-models/4737f219b0834245a9fbd5b5f90b16a5
+  "Libreta / notebook" by GRSM, CC Attribution, https://sketchfab.com/3d-models/2490aa1120cf4db5aeff0ea21bab77ed
+
+Harbor Isle board models (Sketchfab, CC BY 4.0, Resources/Isle):
+  "Handpainted Pine Tree" by zal3wa, CC Attribution, https://sketchfab.com/3d-models/f4f462de2c864c9a9cf3e5ad645be17c
+  "animated low poly sheep game ready model" by creosine, CC Attribution, https://sketchfab.com/3d-models/66f3851d8827411c91d208d172305666
+  "Wheat field low poly" by mitia, CC Attribution, https://sketchfab.com/3d-models/91bf670848e24634813b27948454f371
+  "Low Poly Mountain Free" by Poly Craftsman, CC Attribution, https://sketchfab.com/3d-models/dabda46f9be2416c93a4b584be17786b
+  "Red Brick Pile Rubble Debris" by 3DWALKABOUT, CC Attribution, https://sketchfab.com/3d-models/a61ea99ff8da40c8998741afb8a57a84
+  "Low Poly Rocks" by Michael Hooper, CC Attribution, https://sketchfab.com/3d-models/9823ec262054408dbe26f6ddb9c0406e
+  "[FREE] Lowpoly Volcanic Rocks" by SimplePolygon, CC Attribution, https://sketchfab.com/3d-models/4fe6a72f8afa4bafbd03cf384add10f0
+  "Cottage" by kaya1, CC Attribution, https://sketchfab.com/3d-models/af460ab494c64f2a89b5d1af0b6b1865
+  "Low Poly Church" by Yanez Designs, CC Attribution, https://sketchfab.com/3d-models/132e19cdff9247f092c8d85f903d67fc
+  "Cloaked Figure" by MysteryPancake, CC Attribution, https://sketchfab.com/3d-models/f4e2c262ed4e456484f232d6afa99629
+  "Dice" by dez_z, CC Attribution, https://sketchfab.com/3d-models/35aeea83f4f54f30b36214051e93447a
+  "Low-Poly Sailboat" by Kenepin, CC Attribution, https://sketchfab.com/3d-models/fdf38588937242f5b85efc87e028a876
+  "Simple Wooden Pier or Dock" by Jungle Jim, CC Attribution, https://sketchfab.com/3d-models/5bf117cb734a46559d10971c3098165c
+  "Low-poly Lighthouse" by Murriarty, CC Attribution, https://sketchfab.com/3d-models/1a3a243e153343eeb50cadca536b4e59
