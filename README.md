@@ -83,7 +83,7 @@
 ### Clone and open
 
 ```powershell
-git clone https://github.com/tomtomkodner-coder/avalon-3d.git
+git clone https://github.com/tommmw3/avalon-3d.git
 cd avalon-3d
 ```
 
